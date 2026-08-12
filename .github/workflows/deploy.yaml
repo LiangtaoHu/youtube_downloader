@@ -23,5 +23,6 @@ jobs:
           terraform_version: "1.15.4"
       - name: Initialize Terraform and validate
         run: |
+          cd infrastructure
           terraform init
           terraform apply -auto-approve

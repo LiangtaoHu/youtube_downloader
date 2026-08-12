@@ -1,0 +1,30 @@
+name: Infrastructure Validation Test
+
+on:
+  push:
+    branches: ["dev"]
+  pull_request:
+    branches: ["main"]
+
+env:
+  AWS_REGION: us-east-1
+  TF_VAR_dynamodb_username: test_username
+  TF_VAR_dynamodb_password: test_password
+
+jobs:
+  validation_test:
+    name: Terraform Validation Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.15.4"
+      - name: Initialize Terraform and validate
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - name: Create plan
+        run: terraform plan
